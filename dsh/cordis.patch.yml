@@ -84,7 +84,7 @@
                   | Model id | `<model>` |
                   | --- | --- |
                   | `agent-qwen3.8` | `ggml-org/Qwen3.8-27B-GGUF` |
-                  | `agent-qwen4` | `ggml-org/Qwen4-35B-A3B-GGUF-wip` |
+                  | `agent-qwen4` | `ggml-org/Qwen4-35B-A3B-GGUF` |
                   | `agent-dsv4` | `ggml-org/DeepSeek-V4-Flash-Vision-Exp-GGUF` |
                   | `agent-dsv41` | `ggml-org/DeepSeek-V4.1-Flash-1017-GGUF` |
                   | `agent-dsv41-s` | `ggml-org/DeepSeek-V4.1-Flash-1017-GGUF` |
