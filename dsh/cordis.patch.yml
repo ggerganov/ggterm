@@ -214,8 +214,8 @@
                       maxTokens: 16384
                     - provider: llama-rtx
                       model: agent-qwen4
-                      headroomTokens: 8192
-                      maxTokens: 16384
+                      headroomTokens: 16384
+                      maxTokens: 32768
                     - provider: llama-rtx
                       model: agent-glm
                       headroomTokens: 8192
