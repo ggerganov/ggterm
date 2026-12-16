@@ -35,6 +35,10 @@
         baseURL: http://100.112.93.68:9932/v1
         alias: strix
         apiKeyEnv: LLAMA_API_KEY
+      llama-rtx-64gb:
+        baseURL: http://100.114.217.33:9932/v1
+        alias: rtx-spark
+        apiKeyEnv: LLAMA_API_KEY
 - id: ui-settings-general
   name: "@deepseek-ai/dsh-client-ui-settings-general"
   config:
@@ -101,6 +105,7 @@
                   | `llama-dgx` | 2x DGX Spark (RDMA, TP=2) |
                   | `llama-rtx` | RTX 5090 32GB, DDR5 128GB |
                   | `llama-strix` | 2x Strix Halo (Ethernet, PP=2) |
+                  | `llama-rtx-64gb` | RTX Spark N1X (Blackwell), 64GB |
 
                 Coding:
                 - Never write inline comments in the code unless the user tells you to
@@ -111,7 +116,8 @@
 
                 Machines:
                 - Each ggmcp machine exposes its own tools as `mcp__<machine>__<tool>`, where `<machine>`
-                  is one of `rtx`, `m5-0`, `m5-1`, `m5-2`, `m2`, `spark-0`, `spark-1`, `strix-0`, `strix-1`
+                  is one of `rtx`, `m5-0`, `m5-1`, `m5-2`, `m2`, `spark-0`, `spark-1`, `strix-0`, `strix-1`,
+                  `rtx-spark`
                 - A ggmcp tool acts on that machine only; name the machine you used when you report results
 
                 Worktrees:
@@ -200,10 +206,10 @@
                   # they fold at 196608. maxTokens inherits this headroom as the
                   # summarization generation cap, which is ample at 32768.
                   headroomTokens: 32768
-                  # The 128k llama-rtx routes pay for the smaller window with their own
-                  # headroom: 131072 - 16384 - 8192 leaves 106496, just over their 0.8 cap
-                  # of 104857. Their maxTokens is pinned so the summary cap does not track
-                  # headroom down with it.
+                  # The 128k llama-rtx and llama-rtx-64gb routes pay for the smaller
+                  # window with their own headroom: 131072 - 16384 - 8192 leaves
+                  # 106496, just over their 0.8 cap of 104857. Their maxTokens is
+                  # pinned so the summary cap does not track headroom down with it.
                   modelPolicies:
                     - provider: llama-rtx
                       model: agent-dsv4
@@ -218,6 +224,22 @@
                       headroomTokens: 16384
                       maxTokens: 32768
                     - provider: llama-rtx
+                      model: agent-glm
+                      headroomTokens: 8192
+                      maxTokens: 16384
+                    - provider: llama-rtx-64gb
+                      model: agent-dsv4
+                      headroomTokens: 8192
+                      maxTokens: 16384
+                    - provider: llama-rtx-64gb
+                      model: agent-qwen3.8
+                      headroomTokens: 8192
+                      maxTokens: 16384
+                    - provider: llama-rtx-64gb
+                      model: agent-qwen4
+                      headroomTokens: 16384
+                      maxTokens: 32768
+                    - provider: llama-rtx-64gb
                       model: agent-glm
                       headroomTokens: 8192
                       maxTokens: 16384

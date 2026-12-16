@@ -27,6 +27,11 @@ GGPI_PROVIDERS=(
     "rtx-qwen4     llama-rtx      agent-qwen4     ggml-org/Qwen4-35B-A3B-GGUF RTX 5090 32GB, DDR5 128GB"
     "rtx-glm       llama-rtx      agent-glm       ggml-org/GLM-5.3-Flash-GGUF RTX 5090 32GB, DDR5 128GB"
     "rtx-flint     llama-rtx      agent-flint     ggml-org/Flint-GGUF RTX 5090 32GB, DDR5 128GB"
+    "rtx-spark-dsv4    llama-rtx-64gb agent-dsv4    ggml-org/DeepSeek-V4-Flash-Vision-Exp-GGUF RTX Spark N1X (Blackwell), 64GB"
+    "rtx-spark-qwen3.8 llama-rtx-64gb agent-qwen3.8 ggml-org/Qwen3.8-27B-GGUF RTX Spark N1X (Blackwell), 64GB"
+    "rtx-spark-qwen4   llama-rtx-64gb agent-qwen4   ggml-org/Qwen4-35B-A3B-GGUF RTX Spark N1X (Blackwell), 64GB"
+    "rtx-spark-glm     llama-rtx-64gb agent-glm     ggml-org/GLM-5.3-Flash-GGUF RTX Spark N1X (Blackwell), 64GB"
+    "rtx-spark-flint   llama-rtx-64gb agent-flint   ggml-org/Flint-GGUF RTX Spark N1X (Blackwell), 64GB"
     "strix-mimo    llama-strix    agent-mimo      ggml-org/MiMo-V2.6-Flash-MOPD-GGUF 2x Strix Halo (Ethernet, PP=2)"
 )
 
@@ -194,6 +199,7 @@ KISS_ENDPOINTS=(
     "llama-mac-m5-2 m5-2"
     "llama-dgx      dgx-0"
     "llama-rtx      rtx"
+    "llama-rtx-64gb rtx-spark"
     "llama-strix    strix-0"
 )
 

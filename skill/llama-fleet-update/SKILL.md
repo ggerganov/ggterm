@@ -1,6 +1,6 @@
 ---
 name: llama-fleet-update
-description: Update and restart one machine of the ggterm llama.cpp fleet (its ggterm clone, llama.cpp, ggmcp and kiss-manager) over that machine's ggmcp MCP server. Use when asked to update, redeploy or restart a fleet machine such as m2, m5-0, m5-1, m5-2, rtx, dgx-0, dgx-1, strix-0 or strix-1.
+description: Update and restart one machine of the ggterm llama.cpp fleet (its ggterm clone, llama.cpp, ggmcp and kiss-manager) over that machine's ggmcp MCP server. Use when asked to update, redeploy or restart a fleet machine such as m2, m5-0, m5-1, m5-2, rtx, dgx-0, dgx-1, strix-0, strix-1 or rtx-spark.
 ---
 
 # Update and restart a fleet machine
@@ -28,6 +28,13 @@ merge, and `setup-<machine>.sh` is the only truth about what gets built.
 | `rtx` | 100.111.34.101 | `rtx` | `master` | `preset-rtx-32gb` | `-DGGML_CUDA=ON` | `llama-rtx` |
 | `strix-0` | 100.112.93.68 | `strix-0` | `master` | `preset-strix-128gb` | `-DGGML_VULKAN=ON -DGGML_RPC=ON` | `llama-strix` |
 | `strix-1` | 100.77.67.107 | `strix-1` | `master` | *(rpc peer)* | `-DGGML_VULKAN=ON -DGGML_RPC=ON` | *(rpc peer)* |
+| `rtx-spark` | 100.114.217.33 | `rtx-spark` | `master` | `preset-rtx-64gb` | `-DGGML_CUDA=ON` | `llama-rtx-64gb` |
+
+`rtx-spark` is Windows on ARM (RTX Spark N1X, 64GB): its fleet scripts are
+PowerShell — `setup-rtx-spark.ps1`, `start-rtx-spark.ps1`, `stop-rtx-spark.ps1` —
+run as `powershell -NoProfile -ExecutionPolicy Bypass -File <script>`, and its
+ggmcp ref defaults to `gg/qwen4-5`. The bash snippets below do not apply there;
+see the last pitfall.
 
 Sources of these facts, all under this repo:
 
@@ -46,6 +53,7 @@ ggterm lives here on each machine (user, path):
 | `rtx` | `ggerganov` | `~/ggterm` |
 | `dgx-0`, `dgx-1` | `ggml` | `~/development/ggterm` |
 | `strix-0`, `strix-1` | `cluster` | `~/development/ggterm` |
+| `rtx-spark` | `ggerg` | `C:\development\ggterm` |
 
 Ports a machine serves (`common.sh`): llama-server `9932` (`/v1`), ggmcp `9933`
 (`/mcp`), KiSS manager `9934`, KiSS servers from `19000` up, `ggml-rpc-server`
@@ -164,3 +172,13 @@ the logs.
 - **A machine missing from `MACHINE_HOSTS` starts nothing** unless `BIND_HOST` is
   given. Check the map before blaming the build.
 - **Do not pull a dirty clone or kill services you did not start.** Stop and ask.
+- **`rtx-spark` is Windows on ARM.** Its scripts are the `.ps1` twins of the bash
+  ones: run them with `powershell -NoProfile -ExecutionPolicy Bypass -File`, and
+  detach long builds the same way (a `Start-Process powershell -ArgumentList
+  '-NoProfile','-ExecutionPolicy','Bypass','-File','<clone>\llama\setup-rtx-spark.ps1'`
+  with stdout to a log file, then poll the log) — an MCP call that times out kills
+  the whole process tree there too. The builds need the machine's VS Build Tools
+  arm64, which `setup-rtx-spark.ps1` finds through `vswhere`. Its llama-server,
+  ggmcp and kiss-manager logs are `log-*.txt` with stderr in `log-*.err`, and the
+  verification checklist runs through PowerShell (`Get-NetTCPConnection -LocalPort
+  9932`, `Invoke-RestMethod http://<ip>:9932/health`, `tasklist`) instead of bash.

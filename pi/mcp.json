@@ -35,6 +35,10 @@
         "strix-1": {
             "url": "http://100.77.67.107:9933/mcp",
             "description": "ggmcp on Strix Halo (strix-1)"
+        },
+        "rtx-spark": {
+            "url": "http://100.114.217.33:9933/mcp",
+            "description": "ggmcp on the RTX Spark machine (rtx-spark), Windows on ARM"
         }
     }
 }

@@ -167,6 +167,43 @@
                     "maxTokens": 32768
                 }
             ]
+        },
+        "llama-rtx-64gb": {
+            "baseUrl": "http://100.114.217.33:9932/v1",
+            "api": "openai-completions",
+            "apiKey": "none",
+            "models": [
+                {
+                    "id": "agent-dsv4",
+                    "input": ["text", "image"],
+                    "contextWindow": 131072,
+                    "maxTokens": 32768
+                },
+                {
+                    "id": "agent-qwen3.8",
+                    "input": ["text", "image"],
+                    "contextWindow": 131072,
+                    "maxTokens": 32768
+                },
+                {
+                    "id": "agent-qwen4",
+                    "input": ["text", "image"],
+                    "contextWindow": 131072,
+                    "maxTokens": 32768
+                },
+                {
+                    "id": "agent-glm",
+                    "input": ["text", "image"],
+                    "contextWindow": 131072,
+                    "maxTokens": 32768
+                },
+                {
+                    "id": "agent-flint",
+                    "input": ["text"],
+                    "contextWindow": 262144,
+                    "maxTokens": 32768
+                }
+            ]
         }
     }
 }

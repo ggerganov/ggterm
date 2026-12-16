@@ -50,6 +50,7 @@ MACHINE_HOSTS=(
     "rtx     100.111.34.101   homepc-2.shad-beta.ts.net"
     "strix-0 100.112.93.68    gg-strix-0"
     "strix-1 100.77.67.107    gg-strix-1"
+    "rtx-spark 100.114.217.33 rtx-spark"
 )
 
 # the tailnet address of a machine, empty and a warning when the map has none
