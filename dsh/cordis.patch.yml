@@ -391,3 +391,19 @@
         transport: streamable-http
         url: http://100.114.217.33:9933/mcp
         headers: {}
+- id: subagent
+  name: "@deepseek-ai/dsh-subagent"
+  config:
+    maxActiveSubagents: 3
+- id: subagent-model-selection-settings
+  name: "@deepseek-ai/dsh-tool-subagent/model-selection-settings"
+  config:
+    enabled: true
+    allowedModels:
+      - provider: llama-m5-1
+        model: agent-qwen4
+      - provider: llama-m2
+        model: agent-qwen4
+    defaultModel:
+      provider: llama-m2
+      model: agent-qwen4
