@@ -42,15 +42,16 @@
 - id: agent-default-model
   name: "@deepseek-ai/dsh-agent-default-model"
   config:
-    provider: llama-m5-2
-    model: agent-dsv41
+    provider: llama-rtx
+    model: agent-qwen4
 - id: agent-preset-registry
   name: "@deepseek-ai/dsh-agent-preset-registry"
   config:
     default: standard
     selectedDefault: gg
-# The `gg` agent preset: the standard web tool set plus one dsh-mcp-client row per
-# ggmcp machine, and a persona adapted from pi/SYSTEM.md.
+# The `gg` agent preset: the standard web tool set and a persona adapted from
+# pi/SYSTEM.md. The ggmcp fleet lives at the host level as dsh-mcp-manager
+# server rows at the bottom of this file.
 - insert:
     - id: preset-gg
       name: '@deepseek-ai/dsh-agent-preset'
@@ -271,60 +272,6 @@
               searchTimeoutMs: 60000
           - id: present
             name: '@deepseek-ai/dsh-tool-present'
-          - id: mcp-rtx
-            name: '@deepseek-ai/dsh-mcp-client'
-            config:
-              serverName: rtx
-              transport: streamable-http
-              url: http://100.111.34.101:9933/mcp
-          - id: mcp-m5-0
-            name: '@deepseek-ai/dsh-mcp-client'
-            config:
-              serverName: m5-0
-              transport: streamable-http
-              url: http://100.109.1.92:9933/mcp
-          - id: mcp-m5-1
-            name: '@deepseek-ai/dsh-mcp-client'
-            config:
-              serverName: m5-1
-              transport: streamable-http
-              url: http://100.82.237.74:9933/mcp
-          - id: mcp-m5-2
-            name: '@deepseek-ai/dsh-mcp-client'
-            config:
-              serverName: m5-2
-              transport: streamable-http
-              url: http://100.101.165.16:9933/mcp
-          - id: mcp-m2
-            name: '@deepseek-ai/dsh-mcp-client'
-            config:
-              serverName: m2
-              transport: streamable-http
-              url: http://100.109.206.95:9933/mcp
-          - id: mcp-spark-0
-            name: '@deepseek-ai/dsh-mcp-client'
-            config:
-              serverName: spark-0
-              transport: streamable-http
-              url: http://100.64.225.101:9933/mcp
-          - id: mcp-spark-1
-            name: '@deepseek-ai/dsh-mcp-client'
-            config:
-              serverName: spark-1
-              transport: streamable-http
-              url: http://100.69.125.93:9933/mcp
-          - id: mcp-strix-0
-            name: '@deepseek-ai/dsh-mcp-client'
-            config:
-              serverName: strix-0
-              transport: streamable-http
-              url: http://100.112.93.68:9933/mcp
-          - id: mcp-strix-1
-            name: '@deepseek-ai/dsh-mcp-client'
-            config:
-              serverName: strix-1
-              transport: streamable-http
-              url: http://100.77.67.107:9933/mcp
           - id: tool-plugin-manager
             name: '@deepseek-ai/dsh-plugin-manager/tools'
             disabled: true
@@ -338,4 +285,87 @@
   name: "@deepseek-ai/dsh-client-ui-theme"
   config:
     preference: system
-
+    fontSize: 14
+- id: ui-chat
+  name: "@deepseek-ai/dsh-client-ui-chat"
+  config:
+    performanceUsage: detailed
+- id: ui-cua
+  name: "@deepseek-ai/dsh-cua"
+  config:
+    enabled: false
+# The ggmcp fleet as MCP manager server rows: the host-level manager mounts one
+# dsh-mcp-client instance per row, with runtime status, restart and probe.
+# New rows must be added through an `insert` list; a bare entry only overrides
+# an existing row's id, so a bare new id is silently dropped.
+- insert:
+    - id: mcp-server-rtx
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      config:
+        serverName: rtx
+        transport: streamable-http
+        url: http://100.111.34.101:9933/mcp
+        headers: {}
+    - id: mcp-server-m5-0
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      config:
+        serverName: m5-0
+        transport: streamable-http
+        url: http://100.109.1.92:9933/mcp
+        headers: {}
+    - id: mcp-server-m5-1
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      config:
+        serverName: m5-1
+        transport: streamable-http
+        url: http://100.82.237.74:9933/mcp
+        headers: {}
+    - id: mcp-server-m5-2
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      config:
+        serverName: m5-2
+        transport: streamable-http
+        url: http://100.101.165.16:9933/mcp
+        headers: {}
+    - id: mcp-server-m2
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      config:
+        serverName: m2
+        transport: streamable-http
+        url: http://100.109.206.95:9933/mcp
+        headers: {}
+    - id: mcp-server-spark-0
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      config:
+        serverName: spark-0
+        transport: streamable-http
+        url: http://100.64.225.101:9933/mcp
+        headers: {}
+    - id: mcp-server-spark-1
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      config:
+        serverName: spark-1
+        transport: streamable-http
+        url: http://100.69.125.93:9933/mcp
+        headers: {}
+    - id: mcp-server-strix-0
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      config:
+        serverName: strix-0
+        transport: streamable-http
+        url: http://100.112.93.68:9933/mcp
+        headers: {}
+    - id: mcp-server-strix-1
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      config:
+        serverName: strix-1
+        transport: streamable-http
+        url: http://100.77.67.107:9933/mcp
+        headers: {}
+    - id: mcp-server-rtx-spark
+      name: "@deepseek-ai/dsh-mcp-manager/server"
+      config:
+        serverName: rtx-spark
+        transport: streamable-http
+        url: http://100.114.217.33:9933/mcp
+        headers: {}
