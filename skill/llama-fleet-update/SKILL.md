@@ -33,7 +33,7 @@ merge, and `setup-<machine>.sh` is the only truth about what gets built.
 `rtx-spark` is Windows on ARM (RTX Spark N1X, 64GB): its fleet scripts are
 PowerShell — `setup-rtx-spark.ps1`, `start-rtx-spark.ps1`, `stop-rtx-spark.ps1` —
 run as `powershell -NoProfile -ExecutionPolicy Bypass -File <script>`, and its
-ggmcp ref defaults to `gg/qwen4-5`. The bash snippets below do not apply there;
+ggmcp ref defaults to `gg/deepseek-v4.1-flash-1214-0`. The bash snippets below do not apply there;
 see the last pitfall.
 
 Sources of these facts, all under this repo:

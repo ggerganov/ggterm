@@ -5,7 +5,7 @@ set -e
 BASE_DIR=${BASE_DIR:-$(cd "$(dirname "$0")" && pwd)}
 MACHINE='dgx-0'
 LLAMA_REF=master
-GGMCP_REF=gg/qwen4-2
+GGMCP_REF=gg/deepseek-v4.1-flash-1214-0
 KISS_REF=master
 source "$BASE_DIR/common.sh"
 parse_args "$@"
