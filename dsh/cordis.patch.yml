@@ -396,6 +396,12 @@
         model: agent-qwen4
       - provider: llama-m2
         model: agent-qwen4
+      - provider: llama-rtx-64gb
+        model: agent-qwen4
+      - provider: llama-m2
+        model: agent-mistral
+      - provider: llama-m5-1
+        model: agent-mistral
     defaultModel:
       provider: llama-m2
       model: agent-qwen4
