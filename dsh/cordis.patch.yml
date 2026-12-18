@@ -90,6 +90,7 @@
                   | `agent-dsv41-s` | `ggml-org/DeepSeek-V4.1-Flash-1214-GGUF` |
                   | `agent-mimo` | `ggml-org/MiMo-V2.6-Flash-MOPD-GGUF` |
                   | `agent-glm` | `ggml-org/GLM-5.3-Flash-GGUF` |
+                  | `agent-mistral` | `ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF` |
 
                   | Model route | `<hardware>` |
                   | --- | --- |
@@ -227,6 +228,18 @@
                       maxTokens: 65536
                     - provider: llama-m5-2
                       model: agent-dsv41-s
+                      headroomTokens: 32768
+                      maxTokens: 65536
+                    - provider: llama-m2
+                      model: agent-mistral
+                      headroomTokens: 32768
+                      maxTokens: 65536
+                    - provider: llama-m5-1
+                      model: agent-mistral
+                      headroomTokens: 32768
+                      maxTokens: 65536
+                    - provider: llama-m5-2
+                      model: agent-mistral
                       headroomTokens: 32768
                       maxTokens: 65536
               - id: command-compact
