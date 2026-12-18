@@ -53,9 +53,6 @@
   config:
     default: standard
     selectedDefault: gg
-# The `gg` agent preset: the standard web tool set and a persona adapted from
-# pi/SYSTEM.md. The ggmcp fleet lives at the host level as dsh-mcp-manager
-# server rows at the bottom of this file.
 - insert:
     - id: preset-gg
       name: '@deepseek-ai/dsh-agent-preset'
@@ -289,6 +286,7 @@
               allowParallelInProgress: true
           - id: tool-web
             name: '@deepseek-ai/dsh-tool-web'
+            disabled: true
             config:
               fetch: true
               searchTimeoutMs: 60000
