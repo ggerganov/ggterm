@@ -7,7 +7,7 @@
 # detached HEAD:
 #   ./setup-rtx.sh                                   # machine defaults
 #   ./setup-rtx.sh --llama gg/glm5                   # branch or tag
-#   ./setup-rtx.sh --llama master --ggmcp gg/deepseek-v4.1-flash-1214-0 # both repos
+#   ./setup-rtx.sh --llama master --ggmcp gg/deepseek-v4.1-flash-1214-1 # both repos
 #   ./setup-rtx.sh --llama 098ce526b546b5a190327c1da82929cee051b9ac  # commit
 
 LLAMA_DIR=${LLAMA_DIR:-$BASE_DIR/llama.cpp}

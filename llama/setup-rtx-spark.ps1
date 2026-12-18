@@ -7,7 +7,7 @@
 
 param(
     [string]$Llama = "master",
-    [string]$Ggmcp = "gg/deepseek-v4.1-flash-1214-0",
+    [string]$Ggmcp = "gg/deepseek-v4.1-flash-1214-1",
     [string]$Kiss  = "master"
 )
 
