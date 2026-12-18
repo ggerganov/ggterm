@@ -83,7 +83,7 @@ Start-Service -name "ggmcp" -logName "log-ggmcp" `
         "--host", $BIND_HOST,
         "--port", "9933",
         "--alias", "rtx-spark",
-        "--instructions", "Tools for the RTX Spark machine (rtx-spark, Windows on ARM). See README-MCP.md for more info."
+        "--instructions", '"Tools for the RTX Spark machine (rtx-spark, Windows on ARM). See README-MCP.md for more info."'
     )
 
 Start-Service -name "manager" -logName "log-kiss" `
