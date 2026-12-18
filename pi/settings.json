@@ -1,7 +1,7 @@
 {
   "lastChangelogVersion": "1.10.0",
   "defaultProvider": "llama-mac-m2",
-  "defaultModel": "agent-dsv4",
+  "defaultModel": "agent-qwen4",
   "defaultTools": [
     "+codemode"
   ],

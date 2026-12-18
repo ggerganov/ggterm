@@ -85,14 +85,11 @@
 
                   | Model id | `<model>` |
                   | --- | --- |
-                  | `agent-qwen3.8` | `ggml-org/Qwen3.8-27B-GGUF` |
                   | `agent-qwen4` | `ggml-org/Qwen4-35B-A3B-GGUF` |
-                  | `agent-dsv4` | `ggml-org/DeepSeek-V4-Flash-Vision-Exp-GGUF` |
                   | `agent-dsv41` | `ggml-org/DeepSeek-V4.1-Flash-1214-GGUF` |
                   | `agent-dsv41-s` | `ggml-org/DeepSeek-V4.1-Flash-1214-GGUF` |
                   | `agent-mimo` | `ggml-org/MiMo-V2.6-Flash-MOPD-GGUF` |
                   | `agent-glm` | `ggml-org/GLM-5.3-Flash-GGUF` |
-                  | `agent-flint` | `ggml-org/Flint-GGUF` |
 
                   | Model route | `<hardware>` |
                   | --- | --- |
@@ -209,27 +206,11 @@
                   # pinned so the summary cap does not track headroom down with it.
                   modelPolicies:
                     - provider: llama-rtx
-                      model: agent-dsv4
-                      headroomTokens: 8192
-                      maxTokens: 16384
-                    - provider: llama-rtx
-                      model: agent-qwen3.8
-                      headroomTokens: 8192
-                      maxTokens: 16384
-                    - provider: llama-rtx
                       model: agent-qwen4
                       headroomTokens: 16384
                       maxTokens: 32768
                     - provider: llama-rtx
                       model: agent-glm
-                      headroomTokens: 8192
-                      maxTokens: 16384
-                    - provider: llama-rtx-64gb
-                      model: agent-dsv4
-                      headroomTokens: 8192
-                      maxTokens: 16384
-                    - provider: llama-rtx-64gb
-                      model: agent-qwen3.8
                       headroomTokens: 8192
                       maxTokens: 16384
                     - provider: llama-rtx-64gb

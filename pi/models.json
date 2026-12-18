@@ -6,18 +6,6 @@
             "apiKey": "none",
             "models": [
                 {
-                    "id": "agent-qwen3.8",
-                    "input": ["text", "image"],
-                    "contextWindow": 262144,
-                    "maxTokens": 32768
-                },
-                {
-                    "id": "agent-dsv4",
-                    "input": ["text", "image"],
-                    "contextWindow": 262144,
-                    "maxTokens": 32768
-                },
-                {
                     "id": "agent-mimo",
                     "input": ["text", "image"],
                     "contextWindow": 262144,
@@ -55,12 +43,6 @@
             "api": "openai-completions",
             "apiKey": "none",
             "models": [
-                {
-                    "id": "agent-dsv4",
-                    "input": ["text", "image"],
-                    "contextWindow": 262144,
-                    "maxTokens": 32768
-                },
                 {
                     "id": "agent-qwen4",
                     "input": ["text", "image"],
@@ -124,18 +106,6 @@
             "apiKey": "none",
             "models": [
                 {
-                    "id": "agent-dsv4",
-                    "input": ["text", "image"],
-                    "contextWindow": 131072,
-                    "maxTokens": 32768
-                },
-                {
-                    "id": "agent-qwen3.8",
-                    "input": ["text", "image"],
-                    "contextWindow": 131072,
-                    "maxTokens": 32768
-                },
-                {
                     "id": "agent-qwen4",
                     "input": ["text", "image"],
                     "contextWindow": 131072,
@@ -145,12 +115,6 @@
                     "id": "agent-glm",
                     "input": ["text", "image"],
                     "contextWindow": 131072,
-                    "maxTokens": 32768
-                },
-                {
-                    "id": "agent-flint",
-                    "input": ["text"],
-                    "contextWindow": 262144,
                     "maxTokens": 32768
                 }
             ]
@@ -174,18 +138,6 @@
             "apiKey": "none",
             "models": [
                 {
-                    "id": "agent-dsv4",
-                    "input": ["text", "image"],
-                    "contextWindow": 131072,
-                    "maxTokens": 32768
-                },
-                {
-                    "id": "agent-qwen3.8",
-                    "input": ["text", "image"],
-                    "contextWindow": 131072,
-                    "maxTokens": 32768
-                },
-                {
                     "id": "agent-qwen4",
                     "input": ["text", "image"],
                     "contextWindow": 131072,
@@ -195,12 +147,6 @@
                     "id": "agent-glm",
                     "input": ["text", "image"],
                     "contextWindow": 131072,
-                    "maxTokens": 32768
-                },
-                {
-                    "id": "agent-flint",
-                    "input": ["text"],
-                    "contextWindow": 262144,
                     "maxTokens": 32768
                 }
             ]
