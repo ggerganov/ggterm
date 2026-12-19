@@ -317,6 +317,19 @@
   name: "@deepseek-ai/dsh-cua"
   config:
     enabled: false
+# The bundled Office skill and the recommendation skills (official-plugins,
+# personalized-pages) that dsh-web-app mounts in its insert list. Disabled so
+# they stay out of every session's skill catalog; office-kit and the document
+# preview UI remain available.
+- id: skill-office
+  name: "@deepseek-ai/dsh-skill-office"
+  disabled: true
+- id: plugin-recommendations
+  name: "@deepseek-ai/dsh-plugin-recommendations"
+  disabled: true
+- id: creation-recommendations
+  name: "@deepseek-ai/dsh-creation-recommendations"
+  disabled: true
 # The ggmcp fleet as MCP manager server rows: the host-level manager mounts one
 # dsh-mcp-client instance per row, with runtime status, restart and probe.
 # New rows must be added through an `insert` list; a bare entry only overrides
