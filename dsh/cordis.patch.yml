@@ -400,6 +400,9 @@
   name: "@deepseek-ai/dsh-tool-subagent/model-selection-settings"
   config:
     enabled: true
+    defaultModel:
+      provider: llama-rtx-64gb
+      model: agent-mistral-nano
     allowedModels:
       - provider: llama-m5-1
         model: agent-mistral-nano
