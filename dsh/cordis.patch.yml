@@ -267,11 +267,15 @@
                       toolName: subagent
                       modelSelection: true
                       modelDiscovery: true
+                      agentOptions:
+                        reasoningEffort: low
                   - id: tool-subagent-fork
                     name: '@deepseek-ai/dsh-tool-subagent'
                     config:
                       provider: fork
                       toolName: subagent_fork
+                      agentOptions:
+                        reasoningEffort: low
                   - id: workflow-ptc
                     name: '@deepseek-ai/dsh-workflow-ptc'
                     config:
@@ -408,6 +412,3 @@
         model: agent-mistral
       - provider: llama-m5-1
         model: agent-mistral
-    defaultModel:
-      provider: llama-m2
-      model: agent-qwen4
