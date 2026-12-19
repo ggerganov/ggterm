@@ -402,14 +402,8 @@
     enabled: true
     allowedModels:
       - provider: llama-m5-1
-        model: agent-qwen4
+        model: agent-mistral-nano
       - provider: llama-m2
-        model: agent-qwen4
+        model: agent-mistral-nano
       - provider: llama-rtx-64gb
-        model: agent-qwen4
-      - provider: llama-m2
         model: agent-mistral-nano
-      - provider: llama-m5-1
-        model: agent-mistral-nano
-      - provider: llama-m5-2
-        model: agent-mistral-flash
