@@ -127,7 +127,13 @@
                 - Don't explicitly wrap lines in the PR description (each paragraph and bullet is a single line)
                 - When creating a pull request, look for the repository's PR template and follow it
                 - For the AI usage disclosure section, write "YES", then these 4 bullets:
-                  - Harness: `dsh:llama.cpp`
+                  - Harness: two badges side by side on one line, separated by a single space,
+                    each linking to its project - first the DeepSeek Harness badge
+                    `[![](https://img.shields.io/badge/-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)`,
+                    then the llama.cpp badge
+                    `[![llama.cpp](<llama-url>)](https://github.com/ggml-org/llama.cpp)`,
+                    where `<llama-url>` is exactly this URL:
+                    https://img.shields.io/badge/llama.cpp--111111?style=flat-square&logo=data:image/svg%2Bxml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjYwMCIgdmlld0JveD0iMCAwIDYwMCA2MDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI%2BPHBhdGggZD0iTTYwMCAzOTJMNTA0LjI0OSA1NThMNTA0LjEzNyA1NTcuOTI5QzQ4Ny4yNTIgNTg0LjA2OSA0NTguMTkzIDYwMCA0MjYuODY0IDYwMEgxMjBMMjQwIDM5Mkg2MDBaIiBmaWxsPSIjRkFGQUZBIi8%2BPHBhdGggZD0iTTI0MCAzOTJIMEwxOTkuNjAyIDQ2LjAyNTRDMjE2LjAzMiAxNy41NDYzIDI0Ni40MTEgMy4yNTc1NmUtMDUgMjc5LjI5IDBINDY2LjE1NEwyNDAgMzkyWiIgZmlsbD0iI0ZBRkFGQSIvPjwvc3ZnPg%3D%3D
                   - Hardware: `<hardware>`
                   - Model: `<model>`, linked to its Hugging Face page - the link text is the plain
                     repository, the one the table gives and not the `{{model}}` id
