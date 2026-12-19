@@ -8,17 +8,16 @@
 # repo skills under <repo-root>/skills are loaded when the folder exists
 GGPI_PROVIDERS=(
     "m2-qwen4      llama-mac-m2   agent-qwen4     ggml-org/Qwen4-35B-A3B-GGUF Mac Studio, M2 Ultra, 192GB"
-    "m2-mimo       llama-mac-m2   agent-mimo      ggml-org/MiMo-V2.6-Flash-MOPD-GGUF Mac Studio, M2 Ultra, 192GB"
     "m2-glm        llama-mac-m2   agent-glm       ggml-org/GLM-5.3-Flash-GGUF Mac Studio, M2 Ultra, 192GB"
-    "m2-mistral    llama-mac-m2   agent-mistral   ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF Mac Studio, M2 Ultra, 192GB"
+    "m2-mistral-nano llama-mac-m2   agent-mistral-nano ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF Mac Studio, M2 Ultra, 192GB"
     "m5-1-qwen4    llama-mac-m5-1 agent-qwen4     ggml-org/Qwen4-35B-A3B-GGUF MacBook, M5 Max, 128GB"
-    "m5-1-mistral  llama-mac-m5-1 agent-mistral   ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF MacBook, M5 Max, 128GB"
+    "m5-1-mistral-nano llama-mac-m5-1 agent-mistral-nano ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF MacBook, M5 Max, 128GB"
     "m5-2-qwen4    llama-mac-m5-2 agent-qwen4     ggml-org/Qwen4-35B-A3B-GGUF Mac Studio, M5 Ultra, 256GB"
     "m5-2-glm      llama-mac-m5-2 agent-glm       ggml-org/GLM-5.3-Flash-GGUF Mac Studio, M5 Ultra, 256GB"
     "m5-2-dsv41    llama-mac-m5-2 agent-dsv41     ggml-org/DeepSeek-V4.1-Flash-1017-GGUF Mac Studio, M5 Ultra, 256GB"
     "m5-2-dsv41-s  llama-mac-m5-2 agent-dsv41-s   ggml-org/DeepSeek-V4.1-Flash-1017-GGUF Mac Studio, M5 Ultra, 256GB"
-    "m5-2-mistral  llama-mac-m5-2 agent-mistral   ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF Mac Studio, M5 Ultra, 256GB"
-    "dgx-mimo      llama-dgx      agent-mimo      ggml-org/MiMo-V2.6-Flash-MOPD-GGUF 2x DGX Spark (RDMA, TP=2)"
+    "m5-2-mistral-nano llama-mac-m5-2 agent-mistral-nano ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF Mac Studio, M5 Ultra, 256GB"
+    "m5-2-mistral-flash llama-mac-m5-2 agent-mistral-flash ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF Mac Studio, M5 Ultra, 256GB"
     "dgx-glm       llama-dgx      agent-glm       ggml-org/GLM-5.3-Flash-GGUF 2x DGX Spark (RDMA, TP=2)"
     "dgx-dsv41     llama-dgx      agent-dsv41     ggml-org/DeepSeek-V4.1-Flash-1017-GGUF 2x DGX Spark (RDMA, TP=2)"
     "dgx-dsv41-s   llama-dgx      agent-dsv41-s   ggml-org/DeepSeek-V4.1-Flash-1017-GGUF 2x DGX Spark (RDMA, TP=2)"
@@ -26,7 +25,6 @@ GGPI_PROVIDERS=(
     "rtx-glm       llama-rtx      agent-glm       ggml-org/GLM-5.3-Flash-GGUF RTX 5090 32GB, DDR5 128GB"
     "rtx-spark-qwen4   llama-rtx-64gb agent-qwen4   ggml-org/Qwen4-35B-A3B-GGUF RTX Spark N1X (Blackwell), 64GB"
     "rtx-spark-glm     llama-rtx-64gb agent-glm     ggml-org/GLM-5.3-Flash-GGUF RTX Spark N1X (Blackwell), 64GB"
-    "strix-mimo    llama-strix    agent-mimo      ggml-org/MiMo-V2.6-Flash-MOPD-GGUF 2x Strix Halo (Ethernet, PP=2)"
 )
 
 ggpi_list() {

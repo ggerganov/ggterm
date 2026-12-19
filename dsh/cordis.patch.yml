@@ -88,9 +88,9 @@
                   | `agent-qwen4` | `ggml-org/Qwen4-35B-A3B-GGUF` |
                   | `agent-dsv41` | `ggml-org/DeepSeek-V4.1-Flash-1214-GGUF` |
                   | `agent-dsv41-s` | `ggml-org/DeepSeek-V4.1-Flash-1214-GGUF` |
-                  | `agent-mimo` | `ggml-org/MiMo-V2.6-Flash-MOPD-GGUF` |
                   | `agent-glm` | `ggml-org/GLM-5.3-Flash-GGUF` |
-                  | `agent-mistral` | `ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF` |
+                  | `agent-mistral-nano` | `ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF` |
+                  | `agent-mistral-flash` | `ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF` |
 
                   | Model route | `<hardware>` |
                   | --- | --- |
@@ -232,15 +232,19 @@
                       headroomTokens: 32768
                       maxTokens: 65536
                     - provider: llama-m2
-                      model: agent-mistral
+                      model: agent-mistral-nano
                       headroomTokens: 32768
                       maxTokens: 65536
                     - provider: llama-m5-1
-                      model: agent-mistral
+                      model: agent-mistral-nano
                       headroomTokens: 32768
                       maxTokens: 65536
                     - provider: llama-m5-2
-                      model: agent-mistral
+                      model: agent-mistral-nano
+                      headroomTokens: 32768
+                      maxTokens: 65536
+                    - provider: llama-m5-2
+                      model: agent-mistral-flash
                       headroomTokens: 32768
                       maxTokens: 65536
               - id: command-compact
@@ -404,6 +408,8 @@
       - provider: llama-rtx-64gb
         model: agent-qwen4
       - provider: llama-m2
-        model: agent-mistral
+        model: agent-mistral-nano
       - provider: llama-m5-1
-        model: agent-mistral
+        model: agent-mistral-nano
+      - provider: llama-m5-2
+        model: agent-mistral-flash

@@ -6,12 +6,6 @@
             "apiKey": "none",
             "models": [
                 {
-                    "id": "agent-mimo",
-                    "input": ["text", "image"],
-                    "contextWindow": 262144,
-                    "maxTokens": 32768
-                },
-                {
                     "id": "agent-qwen4",
                     "input": ["text", "image"],
                     "contextWindow": 262144,
@@ -24,7 +18,7 @@
                     "maxTokens": 32768
                 },
                 {
-                    "id": "agent-mistral",
+                    "id": "agent-mistral-nano",
                     "input": ["text", "image"],
                     "contextWindow": 524288,
                     "maxTokens": 65536
@@ -43,7 +37,7 @@
                     "maxTokens": 32768
                 },
                 {
-                    "id": "agent-mistral",
+                    "id": "agent-mistral-nano",
                     "input": ["text", "image"],
                     "contextWindow": 524288,
                     "maxTokens": 65536
@@ -80,7 +74,13 @@
                     "maxTokens": 65536
                 },
                 {
-                    "id": "agent-mistral",
+                    "id": "agent-mistral-nano",
+                    "input": ["text", "image"],
+                    "contextWindow": 524288,
+                    "maxTokens": 65536
+                },
+                {
+                    "id": "agent-mistral-flash",
                     "input": ["text", "image"],
                     "contextWindow": 524288,
                     "maxTokens": 65536
@@ -92,12 +92,6 @@
             "api": "openai-completions",
             "apiKey": "none",
             "models": [
-                {
-                    "id": "agent-mimo",
-                    "input": ["text", "image"],
-                    "contextWindow": 262144,
-                    "maxTokens": 32768
-                },
                 {
                     "id": "agent-glm",
                     "input": ["text", "image"],
@@ -141,14 +135,7 @@
             "baseUrl": "http://100.112.93.68:9932/v1",
             "api": "openai-completions",
             "apiKey": "none",
-            "models": [
-                {
-                    "id": "agent-mimo",
-                    "input": ["text", "image"],
-                    "contextWindow": 262144,
-                    "maxTokens": 32768
-                }
-            ]
+            "models": []
         },
         "llama-rtx-64gb": {
             "baseUrl": "http://100.114.217.33:9932/v1",
