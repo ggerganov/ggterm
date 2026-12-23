@@ -2,18 +2,40 @@
 # helpers of common.sh inlined for PowerShell: rtx-spark has no bash fleet
 # (its git-bash lacks pgrep/setsid), so the machine keeps .ps1 scripts
 # usage: powershell -NoProfile -ExecutionPolicy Bypass -File setup-rtx-spark.ps1
-#        [-Llama <ref>] [-Ggmcp <ref>] [-Kiss <ref>]
+#        [-Llama <ref>] [-Ggmcp <ref>]
 # a ref is a branch, a tag or a commit hash; the defaults are the machine's
 
 param(
     [string]$Llama = "master",
-    [string]$Ggmcp = "gg/deepseek-v4.1-flash-1214-1",
-    [string]$Kiss  = "master"
+    [string]$Ggmcp = "gg/deepseek-v4.1-flash-1214-1"
 )
 
 $ErrorActionPreference = "Stop"
 
 $BASE_DIR = Split-Path -Parent $MyInvocation.MyCommand.Path
+
+function Install-RtxWinSw {
+    $dir = Join-Path $BASE_DIR "tools\winsw"
+    $exe = Join-Path $dir "WinSW.exe"
+    if (Test-Path $exe) { return }
+
+    $osArch = (Get-CimInstance Win32_OperatingSystem).OSArchitecture
+    $asset = if ($osArch -match 'ARM.*64') {
+        'WinSW-arm64.exe'
+    } elseif ($osArch -match '64') {
+        'WinSW-x64.exe'
+    } else {
+        'WinSW-x86.exe'
+    }
+    $url = "https://github.com/winsw/winsw/releases/download/v2.15.0/$asset"
+    $temp = Join-Path $env:TEMP $asset
+
+    Write-Host "[+] Installing WinSW ($asset)"
+    Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $temp -TimeoutSec 120
+    New-Item -ItemType Directory -Path $dir -Force | Out-Null
+    Copy-Item $temp $exe -Force
+    Remove-Item $temp -Force -ErrorAction SilentlyContinue
+}
 
 function Test-IsCommit([string]$ref) {
     return $ref -match '^[0-9a-fA-F]{7,40}$'
@@ -94,12 +116,12 @@ function Build-Repo([string]$dir, [string[]]$cmakeArgs) {
     # a batch file expands each line when it executes instead
     $bat = Join-Path $env:TEMP ("ggterm-build-" + [guid]::NewGuid().ToString("N") + ".bat")
     @(
-        'call "' + $vcvars + '" || exit /b 1',
-        'set "PATH=' + $cmakeBin + ';' + $ninjaBin + ';%PATH%"',
-        'cmake -S "' + $dir + '" -B "' + $dir + '\build" ' + ($cmakeArgs -join " "),
-        'if errorlevel 1 exit /b 1',
-        'cmake --build "' + $dir + '\build" -j',
-        'if errorlevel 1 exit /b 1'
+        ('call "' + $vcvars + '" || exit /b 1'),
+        ('set "PATH=' + $cmakeBin + ';' + $ninjaBin + ';%PATH%"'),
+        ('cmake -S "' + $dir + '" -B "' + $dir + '\build" ' + ($cmakeArgs -join " ")),
+        ('if errorlevel 1 exit /b 1'),
+        ('cmake --build "' + $dir + '\build" -j'),
+        ('if errorlevel 1 exit /b 1')
     ) | Set-Content -Path $bat -Encoding ASCII
 
     cmd /c "`"$bat`""
@@ -114,9 +136,5 @@ Build-Repo "$BASE_DIR\llama.cpp" @("-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release", 
 Update-Repo "$BASE_DIR\ggmcp" "https://github.com/ggerganov/ggmcp" $Ggmcp
 Build-Repo "$BASE_DIR\ggmcp" @("-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release", "-DGGMCP_BUILD_TESTS=OFF")
 
-Update-Repo "$BASE_DIR\kiss-manager" "https://github.com/ggerganov/kiss-manager" $Kiss
-Write-Host "[+] Updating the submodules of kiss-manager"
-git -C "$BASE_DIR\kiss-manager" submodule --quiet update --init --recursive
-Build-Repo "$BASE_DIR\kiss-manager" @("-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release")
-
+Install-RtxWinSw
 Write-Host "[+] Done"

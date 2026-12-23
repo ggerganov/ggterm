@@ -3,8 +3,12 @@ ggmcp/
 logs/
 log-llama.txt
 log-ggmcp.txt
+log-llama.txt.err
+log-ggmcp.txt.err
 *.pid
 kiss-manager/
 log-kiss.txt
 servers.tsv
+/tools/
+/services/
 *.log
