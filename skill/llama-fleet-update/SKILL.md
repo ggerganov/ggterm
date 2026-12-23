@@ -169,7 +169,9 @@ the logs.
 - **A machine missing from `MACHINE_HOSTS` starts nothing** unless `BIND_HOST` is
   given. Check the map before blaming the build.
 - **Do not pull a dirty clone or kill services you did not start.** Stop and ask.
-- **`rtx-spark` is Windows on ARM.** Its scripts are the `.ps1` twins of the bash
+- **`rtx-spark` is Windows on ARM.** Building while its services are running can
+  fail with `LNK1104` because Windows locks loaded DLLs; stop the services before
+  building. Its scripts are the `.ps1` twins of the bash
   ones: run them with `powershell -NoProfile -ExecutionPolicy Bypass -File`, and
   detach long builds the same way (a `Start-Process powershell -ArgumentList
   '-NoProfile','-ExecutionPolicy','Bypass','-File','<clone>\llama\setup-rtx-spark.ps1'`
