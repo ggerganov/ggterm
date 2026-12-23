@@ -40,9 +40,6 @@ ln -f -s ${PWD}/pi/stats.sh ~/.pi/stats.sh
 ln -f -s ${PWD}/dsh/stats.sh ~/.dsh/stats.sh
 ln -f -s ${PWD}/dsh/cordis.patch.yml ~/.dsh/profiles/web/cordis.patch.yml
 
-mkdir -p ~/.kiss
-ln -f -s ${PWD}/llama/stats.sh ~/.kiss/stats.sh
-
 if [ -d ~/.pi/agent ]; then
     mkdir -p ~/.pi/agent/extensions
     ln -f -s ${PWD}/pi/extensions/confirm.ts ~/.pi/agent/extensions/confirm.ts

@@ -1,12 +1,12 @@
 ---
 name: llama-fleet-update
-description: Update and restart one machine of the ggterm llama.cpp fleet (its ggterm clone, llama.cpp, ggmcp and kiss-manager) over that machine's ggmcp MCP server. Use when asked to update, redeploy or restart a fleet machine such as m2, m5-0, m5-1, m5-2, rtx, dgx-0, dgx-1, strix-0, strix-1 or rtx-spark.
+description: Update and restart one machine of the ggterm llama.cpp fleet (its ggterm clone, llama.cpp and ggmcp) over that machine's ggmcp MCP server. Use when asked to update, redeploy or restart a fleet machine such as m2, m5-0, m5-1, m5-2, rtx, dgx-0, dgx-1, strix-0, strix-1 or rtx-spark.
 ---
 
 # Update and restart a fleet machine
 
 Every fleet machine runs the scripts of `llama/` from its own clone of ggterm. One
-machine at a time: pull ggterm, `llama/setup-<machine>.sh` rebuilds the three repos,
+machine at a time: pull ggterm, `llama/setup-<machine>.sh` rebuilds the llama.cpp and ggmcp repos,
 `llama/start-<machine>.sh` stops the old services and starts the new ones.
 
 Reach the machine through its `ggmcp` MCP server and run everything there. Never
@@ -40,9 +40,8 @@ Sources of these facts, all under this repo:
 
 - `llama/common.sh` — `MACHINE_HOSTS` (machine id, tailnet IP, MagicDNS name), the
   ports, and every `start_*` / `stop_*` helper.
-- `llama/setup-<machine>.sh` — `MACHINE`, `LLAMA_REF`, `GGMCP_REF`, `KISS_REF`, cmake flags.
+- `llama/setup-<machine>.sh` — `MACHINE`, `LLAMA_REF`, `GGMCP_REF`, cmake flags.
 - `llama/start-<machine>.sh` — the preset it starts and the `ggmcp` alias it registers.
-- `llama/kiss.conf` — the fleet's `/v1` endpoints and the `mcp url` of every machine.
 - `pi/models.json` — the provider id and models each endpoint answers on.
 
 ggterm lives here on each machine (user, path):
@@ -56,7 +55,7 @@ ggterm lives here on each machine (user, path):
 | `rtx-spark` | `ggerg` | `C:\development\ggterm` |
 
 Ports a machine serves (`common.sh`): llama-server `9932` (`/v1`), ggmcp `9933`
-(`/mcp`), KiSS manager `9934`, KiSS servers from `19000` up, `ggml-rpc-server`
+(`/mcp`), and `ggml-rpc-server`
 `50052` on the direct peer links of the DGX and Strix pairs.
 
 ## Steps
@@ -106,7 +105,7 @@ Ports a machine serves (`common.sh`): llama-server `9932` (`/v1`), ggmcp `9933`
 7. **Verify over a fresh session** (see the checklist below). Wait ~20 s after the
    start before the first check.
 8. **Report** each service with its new pid, port and state, and the old → new commit
-   of ggterm, llama.cpp, ggmcp and kiss-manager. Name any machine whose harness MCP
+   of ggterm, llama.cpp and ggmcp. Name any machine whose harness MCP
    session now needs a reconnect.
 9. **Clean up** the `/tmp` logs and any server you started for testing on its own
    port — the stop scripts will not know about it.
@@ -123,8 +122,8 @@ curl -sS -m 5 http://<ip>:9932/health                       # {"status":"ok"}
 curl -sS -m 10 http://<ip>:9932/v1/models                   # preset aliases and cached models
 curl -sS -m 5 -o /dev/null -w '%{http_code}\n' -X POST http://<ip>:9933/mcp \
   -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{}'
-for x in ggmcp kiss rpc; do echo "--- log-$x.txt"; tail -4 "$d/log-$x.txt"; done
-pgrep -fl 'build/bin/llama-server|build/ggmcp|build/manager' | cut -c1-90
+for x in ggmcp rpc; do echo "--- log-$x.txt"; tail -4 "$d/log-$x.txt"; done
+pgrep -fl 'build/bin/llama-server|build/ggmcp' | cut -c1-90
 ```
 
 Good is: `llama-server` alive with **cwd = `<clone>/llama`**, `/health` ok, the models
@@ -144,8 +143,8 @@ the logs.
   `CWD_OVERRIDE=<scratch>`. `start_proc` then cds there (`common.sh:269`) and
   llama-server's *relative* `--models-preset preset-.../preset.ini` no longer
   resolves: the log ends with `failed to initialize router models: preset file does
-  not exist: preset-<...>/preset.ini` and the server exits, while `ggmcp` and the
-  KiSS manager come up fine on their absolute paths. Symptom: only llama-server is
+  not exist: preset-<...>/preset.ini` and the server exits, while `ggmcp` comes up
+  fine on its absolute path. Symptom: only llama-server is
   dead after a restart that reported `[+] Done`. Always `env -u CWD_OVERRIDE`.
 - **A timed-out `ggmcp` bash call kills its whole process group.** The bash tool's
   budget is 60 s unless its `timeout` argument raises it; when it expires the server
@@ -167,8 +166,6 @@ the logs.
 - **`dgx-1` and `strix-1` run only `ggml-rpc-server` and `ggmcp`** — no llama-server,
   no preset, no provider, so `9932` stays closed there and `/v1/models` is not a
   failure.
-- **The KiSS manager does not answer `GET /`** on `9934`; a curl `000` there means
-  nothing. Judge it by a listening socket and `Listening on` in `log-kiss.txt`.
 - **A machine missing from `MACHINE_HOSTS` starts nothing** unless `BIND_HOST` is
   given. Check the map before blaming the build.
 - **Do not pull a dirty clone or kill services you did not start.** Stop and ask.
@@ -178,7 +175,7 @@ the logs.
   '-NoProfile','-ExecutionPolicy','Bypass','-File','<clone>\llama\setup-rtx-spark.ps1'`
   with stdout to a log file, then poll the log) — an MCP call that times out kills
   the whole process tree there too. The builds need the machine's VS Build Tools
-  arm64, which `setup-rtx-spark.ps1` finds through `vswhere`. Its llama-server,
-  ggmcp and kiss-manager logs are `log-*.txt` with stderr in `log-*.err`, and the
+  arm64, which `setup-rtx-spark.ps1` finds through `vswhere`. Its llama-server
+  and ggmcp logs are `log-*.txt` with stderr in `log-*.err`, and the
   verification checklist runs through PowerShell (`Get-NetTCPConnection -LocalPort
   9932`, `Invoke-RestMethod http://<ip>:9932/health`, `tasklist`) instead of bash.

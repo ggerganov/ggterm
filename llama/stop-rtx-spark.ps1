@@ -7,11 +7,10 @@ $BASE_DIR = Split-Path -Parent $MyInvocation.MyCommand.Path
 $serviceIds = @{
     'llama-server' = 'RtxSparkLlamaServer'
     'ggmcp'        = 'RtxSparkGgmcp'
-    'manager'      = 'RtxSparkManager'
 }
 
 function Stop-RtxWindowsServices {
-    $names = @('llama-server', 'ggmcp', 'manager') | ForEach-Object {
+    $names = @('llama-server', 'ggmcp') | ForEach-Object {
         $serviceIds[$_]
     }
 
@@ -37,30 +36,6 @@ function Stop-RtxWindowsServices {
         }
     }
     Start-Sleep -Seconds 1
-}
-
-function Remove-LegacyRtxManager {
-    $serviceName = 'RtxSparkManager'
-    $service = Get-CimInstance Win32_Service -Filter "Name='$serviceName'" -ErrorAction SilentlyContinue
-    if (-not $service) { return }
-
-    $wrapper = Join-Path $BASE_DIR 'services\manager\log-kiss.exe'
-    if ($service.PathName -notlike "*$wrapper*") {
-        Write-Host "[!] $serviceName is not managed by this script; leaving it unchanged"
-        return
-    }
-
-    $current = Get-Service -Name $serviceName -ErrorAction SilentlyContinue
-    if ($current -and $current.Status -ne 'Stopped') {
-        Write-Host "[!] $serviceName is still running; leaving it registered"
-        return
-    }
-
-    Write-Host "[+] Removing legacy service $serviceName"
-    sc.exe delete $serviceName | Out-Null
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "[!] Failed to remove legacy service $serviceName"
-    }
 }
 
 function Stop-RtxProcesses {
@@ -113,12 +88,8 @@ function Stop-RtxProcesses {
 }
 
 Stop-RtxWindowsServices
-Remove-LegacyRtxManager
 
 Stop-RtxProcesses "llama-server" "$BASE_DIR\llama.cpp\build\bin\llama-server.exe"
 Stop-RtxProcesses "ggmcp"        "$BASE_DIR\ggmcp\build\ggmcp.exe"
 Stop-RtxProcesses "rpc-server"   "$BASE_DIR\llama.cpp\build\bin\ggml-rpc-server.exe"
-Stop-RtxProcesses "manager"      "$BASE_DIR\kiss-manager\build\manager.exe"
-Stop-RtxProcesses "kiss-server"  "$BASE_DIR\kiss-manager\build\server.exe"
-
 Write-Host "[+] Done"

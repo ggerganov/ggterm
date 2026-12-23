@@ -12,29 +12,18 @@
 
 LLAMA_DIR=${LLAMA_DIR:-$BASE_DIR/llama.cpp}
 GGMCP_DIR=${GGMCP_DIR:-$BASE_DIR/ggmcp}
-KISS_MANAGER_DIR=${KISS_MANAGER_DIR:-$BASE_DIR/kiss-manager}
 LLAMA_SERVER=$LLAMA_DIR/build/bin/llama-server
 GGMCP=$GGMCP_DIR/build/ggmcp
 RPC_SERVER=$LLAMA_DIR/build/bin/ggml-rpc-server
-KISS_MANAGER=$KISS_MANAGER_DIR/build/manager
-KISS_SERVER=$KISS_MANAGER_DIR/build/server
 
 LOG_LLAMA=$BASE_DIR/log-llama.txt
 LOG_GGMCP=$BASE_DIR/log-ggmcp.txt
 LOG_RPC=$BASE_DIR/log-rpc.txt
-LOG_KISS=$BASE_DIR/log-kiss.txt
 SCRATCH_DIR=${SCRATCH_DIR:-$HOME/scratch}
-
-# kiss.conf is the fleet the KiSS servers of this machine answer to: the
-# endpoints and the MCP servers of every machine, copied to the server.conf of
-# whichever directory a KiSS server is started in
-KISS_CONF=${KISS_CONF:-$BASE_DIR/kiss.conf}
 
 LLAMA_PORT=${LLAMA_PORT:-9932}
 GGMCP_PORT=${GGMCP_PORT:-9933}
 RPC_PORT=${RPC_PORT:-50052}
-KISS_PORT=${KISS_PORT:-9934}
-KISS_PORT_BASE=${KISS_PORT_BASE:-19000}
 
 # the address of each machine of the fleet: the id its scripts set as MACHINE,
 # the tailnet address its services bind to, and the MagicDNS name that answers
@@ -68,9 +57,9 @@ machine_host() {
 BIND_HOST=${BIND_HOST:-$(machine_host "$MACHINE")}
 
 setup_usage() {
-    echo "usage: $(basename "$0") [--llama <ref>] [--ggmcp <ref>] [--kiss <ref>]"
+    echo "usage: $(basename "$0") [--llama <ref>] [--ggmcp <ref>]"
     echo "       <ref> is a branch, a tag or a commit hash"
-    echo "       default: --llama $LLAMA_REF --ggmcp $GGMCP_REF --kiss $KISS_REF"
+    echo "       default: --llama $LLAMA_REF --ggmcp $GGMCP_REF"
 }
 
 # parse the setup scripts' arguments, the machine script sets the default refs
@@ -79,7 +68,7 @@ parse_args() {
 
     while [ $# -gt 0 ] ; do
         case $1 in
-            --llama|--ggmcp|--kiss)
+            --llama|--ggmcp)
                 flag=$1
                 shift
 
@@ -92,7 +81,6 @@ parse_args() {
                 case $flag in
                     --llama)  LLAMA_REF=$1  ;;
                     --ggmcp)  GGMCP_REF=$1  ;;
-                    --kiss)   KISS_REF=$1   ;;
                 esac
                 shift
                 ;;
@@ -178,19 +166,6 @@ setup_repo() {
     if [ "$build" = "1" ] ; then
         setup_build "$name" "$dir" "$@"
     fi
-}
-
-# a repository whose build needs what it keeps as submodules: check it out
-# first, its submodules next, and only then build it
-setup_submodules() {
-    local dir=$1
-
-    if [ ! -f "$dir/.gitmodules" ] ; then
-        return
-    fi
-
-    echo "[+] Updating the submodules of $(basename "$dir")"
-    git -C "$dir" submodule --quiet update --init --recursive
 }
 
 setup_build() {
@@ -338,20 +313,8 @@ start_rpc_server() {
         -d "$device"
 }
 
-# the dashboard of the KiSS servers of this machine: it reads the registry the
-# kiss alias writes, and stops the servers it lists. It keeps nothing of its
-# own, so its address is the only secret here
-start_kiss_manager() {
-    start_proc manager "$LOG_KISS" "$KISS_MANAGER" \
-        --host "$BIND_HOST" \
-        --port "$KISS_PORT" \
-        --file "$BASE_DIR/servers.tsv"
-}
-
 stop_machine() {
     stop_proc llama-server "$LLAMA_SERVER"
     stop_proc ggmcp "$GGMCP"
     stop_proc rpc-server "$RPC_SERVER"
-    stop_proc manager "$KISS_MANAGER"
-    stop_proc kiss-server "$KISS_SERVER"
 }

@@ -12,6 +12,4 @@ sleep 1
 start_llama_server preset-m5-2-256gb
 start_ggmcp m5-2 'Tools for the Mac Studio M5 Ultra (m5-2). See README-MCP.md for more info.'
 
-start_kiss_manager
-
 echo "[+] Done"
