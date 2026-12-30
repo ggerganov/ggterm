@@ -405,20 +405,14 @@
 - id: subagent
   name: "@deepseek-ai/dsh-subagent"
   config:
-    maxActiveSubagents: 3
+    maxActiveSubagents: 8
 - id: subagent-model-selection-settings
   name: "@deepseek-ai/dsh-tool-subagent/model-selection-settings"
   config:
     enabled: true
-    defaultModel:
-      provider: llama-rtx-64gb
-      model: agent-mistral-nano
     allowedModels:
-      - provider: llama-m5-1
-        model: agent-mistral-nano
-      - provider: llama-m2
-        model: agent-mistral-nano
-      - provider: llama-rtx-64gb
-        model: agent-mistral-nano
       - provider: llama-dgx-1
-        model: agent-mistral-nano
+        model: agent-qwen4
+    defaultModel:
+      provider: llama-dgx-1
+      model: agent-qwen4
