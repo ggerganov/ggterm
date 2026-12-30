@@ -420,3 +420,5 @@
         model: agent-mistral-nano
       - provider: llama-rtx-64gb
         model: agent-mistral-nano
+      - provider: llama-dgx-1
+        model: agent-mistral-nano
