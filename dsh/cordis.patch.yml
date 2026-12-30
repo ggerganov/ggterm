@@ -270,14 +270,14 @@
                       modelSelection: true
                       modelDiscovery: true
                       agentOptions:
-                        reasoningEffort: low
+                        reasoningEffort: off
                   - id: tool-subagent-fork
                     name: '@deepseek-ai/dsh-tool-subagent'
                     config:
                       provider: fork
                       toolName: subagent_fork
                       agentOptions:
-                        reasoningEffort: low
+                        reasoningEffort: off
           - id: tool-ask-user
             name: '@deepseek-ai/dsh-tool-ask-user'
           - id: tool-todo
@@ -412,7 +412,7 @@
     enabled: true
     allowedModels:
       - provider: llama-dgx-1
-        model: agent-qwen4
+        model: agent-mistral-nano
     defaultModel:
       provider: llama-dgx-1
-      model: agent-qwen4
+      model: agent-mistral-nano

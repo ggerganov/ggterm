@@ -25,6 +25,8 @@ LLAMA_PORT=${LLAMA_PORT:-9932}
 GGMCP_PORT=${GGMCP_PORT:-9933}
 RPC_PORT=${RPC_PORT:-50052}
 
+export LLAMA_TRACE=1
+
 # the address of each machine of the fleet: the id its scripts set as MACHINE,
 # the tailnet address its services bind to, and the MagicDNS name that answers
 # to that address. A machine missing from this map starts nothing: give it its
