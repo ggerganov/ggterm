@@ -107,6 +107,9 @@
                   | `llama-strix` | 2x Strix Halo (Ethernet, PP=2) |
                   | `llama-rtx-64gb` | RTX Spark N1X (Blackwell), 64GB |
 
+                Subagents:
+                - When you start a subagent, always use reasoning effort "off"
+
                 Coding:
                 - Never write inline comments in the code unless the user tells you to
                 - When in doubt, always refer to the CONTRIBUTING.md file of the project
@@ -270,14 +273,14 @@
                       modelSelection: true
                       modelDiscovery: true
                       agentOptions:
-                        reasoningEffort: off
+                        reasoningEffort: low
                   - id: tool-subagent-fork
                     name: '@deepseek-ai/dsh-tool-subagent'
                     config:
                       provider: fork
                       toolName: subagent_fork
                       agentOptions:
-                        reasoningEffort: off
+                        reasoningEffort: low
           - id: tool-ask-user
             name: '@deepseek-ai/dsh-tool-ask-user'
           - id: tool-todo
@@ -412,7 +415,7 @@
     enabled: true
     allowedModels:
       - provider: llama-dgx-1
-        model: agent-mistral-nano
+        model: agent-qwen4
     defaultModel:
       provider: llama-dgx-1
-      model: agent-mistral-nano
+      model: agent-qwen4

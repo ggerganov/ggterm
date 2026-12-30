@@ -3,8 +3,10 @@ ggmcp/
 logs/
 log-llama.txt
 log-ggmcp.txt
+log-rpc.txt
 log-llama.txt.err
 log-ggmcp.txt.err
+log-rpc.txt.err
 *.pid
 /tools/
 /services/
