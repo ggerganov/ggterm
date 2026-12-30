@@ -18,9 +18,9 @@ GGPI_PROVIDERS=(
     "m5-2-dsv41-s  llama-mac-m5-2 agent-dsv41-s   ggml-org/DeepSeek-V4.1-Flash-1017-GGUF Mac Studio, M5 Ultra, 256GB"
     "m5-2-mistral-nano llama-mac-m5-2 agent-mistral-nano ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF Mac Studio, M5 Ultra, 256GB"
     "m5-2-mistral-flash llama-mac-m5-2 agent-mistral-flash ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF Mac Studio, M5 Ultra, 256GB"
-    "dgx-glm       llama-dgx      agent-glm       ggml-org/GLM-5.3-Flash-GGUF 2x DGX Spark (RDMA, TP=2)"
-    "dgx-dsv41     llama-dgx      agent-dsv41     ggml-org/DeepSeek-V4.1-Flash-1017-GGUF 2x DGX Spark (RDMA, TP=2)"
-    "dgx-dsv41-s   llama-dgx      agent-dsv41-s   ggml-org/DeepSeek-V4.1-Flash-1017-GGUF 2x DGX Spark (RDMA, TP=2)"
+    "dgx-0-glm     llama-dgx-0    agent-glm       ggml-org/GLM-5.3-Flash-GGUF 2x DGX Spark (RDMA, TP=2)"
+    "dgx-0-dsv41   llama-dgx-0    agent-dsv41     ggml-org/DeepSeek-V4.1-Flash-1017-GGUF 2x DGX Spark (RDMA, TP=2)"
+    "dgx-0-dsv41-s llama-dgx-0    agent-dsv41-s   ggml-org/DeepSeek-V4.1-Flash-1017-GGUF 2x DGX Spark (RDMA, TP=2)"
     "dgx-1-qwen4   llama-dgx-1    agent-qwen4     ggml-org/Qwen4-35B-A3B-GGUF 2x DGX Spark (RDMA, TP=2)"
     "dgx-1-mistral-nano llama-dgx-1 agent-mistral-nano ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF 2x DGX Spark (RDMA, TP=2)"
     "rtx-qwen4     llama-rtx      agent-qwen4     ggml-org/Qwen4-35B-A3B-GGUF RTX 5090 32GB, DDR5 128GB"
@@ -69,7 +69,7 @@ ggpi() {
         echo "Examples:"
         echo "  ggpi m2-glm                           # m2 machine, GLM"
         echo "  ggpi rtx-qwen4 'fix the bug'          # rtx machine, Qwen, with a prompt"
-        echo "  ggpi dgx-glm agent-glm 'hi'           # alias is optional before the prompt"
+        echo "  ggpi dgx-0-glm agent-glm 'hi'         # alias is optional before the prompt"
         echo "  ggpi m5-1-qwen4 --spec                # planning session, then dictate the task"
         return 1
     fi

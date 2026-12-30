@@ -87,7 +87,7 @@
                 }
             ]
         },
-        "llama-dgx": {
+        "llama-dgx-0": {
             "baseUrl": "http://100.64.225.101:9932/v1",
             "api": "openai-completions",
             "apiKey": "none",

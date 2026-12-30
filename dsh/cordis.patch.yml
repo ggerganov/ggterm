@@ -23,9 +23,9 @@
         baseURL: http://100.109.206.95:9932/v1
         alias: m2
         apiKeyEnv: LLAMA_API_KEY
-      llama-dgx:
+      llama-dgx-0:
         baseURL: http://100.64.225.101:9932/v1
-        alias: dgx
+        alias: dgx-0
         apiKeyEnv: LLAMA_API_KEY
       llama-dgx-1:
         baseURL: http://100.69.125.93:9932/v1
@@ -101,7 +101,7 @@
                   | `llama-m5-1` | MacBook, M5 Max, 128GB |
                   | `llama-m5-2` | Mac Studio, M5 Ultra, 256GB |
                   | `llama-m2` | Mac Studio, M2 Ultra, 192GB |
-                  | `llama-dgx` | 2x DGX Spark (RDMA, TP=2) |
+                  | `llama-dgx-0` | 2x DGX Spark (RDMA, TP=2) |
                   | `llama-dgx-1` | 2x DGX Spark (RDMA, TP=2) |
                   | `llama-rtx` | RTX 5090 32GB, DDR5 128GB |
                   | `llama-strix` | 2x Strix Halo (Ethernet, PP=2) |
@@ -116,7 +116,7 @@
 
                 Machines:
                 - Each ggmcp machine exposes its own tools as `mcp__<machine>__<tool>`, where `<machine>`
-                  is one of `rtx`, `m5-0`, `m5-1`, `m5-2`, `m2`, `spark-0`, `spark-1`, `strix-0`, `strix-1`,
+                  is one of `rtx`, `m5-0`, `m5-1`, `m5-2`, `m2`, `dgx-0`, `dgx-1`, `strix-0`, `strix-1`,
                   `rtx-spark`
                 - A ggmcp tool acts on that machine only; name the machine you used when you report results
 
@@ -367,17 +367,17 @@
         transport: streamable-http
         url: http://100.109.206.95:9933/mcp
         headers: {}
-    - id: mcp-server-spark-0
+    - id: mcp-server-dgx-0
       name: "@deepseek-ai/dsh-mcp-manager/server"
       config:
-        serverName: spark-0
+        serverName: dgx-0
         transport: streamable-http
         url: http://100.64.225.101:9933/mcp
         headers: {}
-    - id: mcp-server-spark-1
+    - id: mcp-server-dgx-1
       name: "@deepseek-ai/dsh-mcp-manager/server"
       config:
-        serverName: spark-1
+        serverName: dgx-1
         transport: streamable-http
         url: http://100.69.125.93:9933/mcp
         headers: {}

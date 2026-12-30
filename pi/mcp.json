@@ -20,13 +20,13 @@
             "url": "http://100.109.206.95:9933/mcp",
             "description": "ggmcp on the Mac Studio M2 Ultra (m2)"
         },
-        "spark-0": {
+        "dgx-0": {
             "url": "http://100.64.225.101:9933/mcp",
-            "description": "ggmcp on DGX Spark (spark-0)"
+            "description": "ggmcp on DGX Spark (dgx-0)"
         },
-        "spark-1": {
+        "dgx-1": {
             "url": "http://100.69.125.93:9933/mcp",
-            "description": "ggmcp on DGX Spark (spark-1)"
+            "description": "ggmcp on DGX Spark (dgx-1)"
         },
         "strix-0": {
             "url": "http://100.112.93.68:9933/mcp",
