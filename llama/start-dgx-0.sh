@@ -12,7 +12,7 @@ bash "$BASE_DIR/stop-dgx-0.sh"
 sleep 1
 
 start_rpc_server
-start_llama_server preset-dgx-128gb
+start_llama_server preset-dgx-0-128gb
 start_ggmcp spark-0 'Tools running on DGX Spark (spark-0). See README-MCP.md for more info.'
 
 echo "[+] Done"

@@ -23,8 +23,8 @@ merge, and `setup-<machine>.sh` is the only truth about what gets built.
 | `m5-0` | 100.109.1.92 | `m5-0` | `master` | `preset-m5-0-48gb` | — | *(none)* |
 | `m5-1` | 100.82.237.74 | `m5-1` | `master` | `preset-m5-1-128gb` | — | `llama-mac-m5-1` |
 | `m5-2` | 100.101.165.16 | `m5-2` | `master` | `preset-m5-2-256gb` | — | `llama-mac-m5-2` |
-| `dgx-0` | 100.64.225.101 | `spark-0` | `master` | `preset-dgx-128gb` | `-DGGML_CUDA=ON -DGGML_RPC=ON` | `llama-dgx` |
-| `dgx-1` | 100.69.125.93 | `spark-1` | `master` | *(rpc peer)* | `-DGGML_CUDA=ON -DGGML_RPC=ON` | *(rpc peer)* |
+| `dgx-0` | 100.64.225.101 | `spark-0` | `master` | `preset-dgx-0-128gb` | `-DGGML_CUDA=ON -DGGML_RPC=ON` | `llama-dgx` |
+| `dgx-1` | 100.69.125.93 | `spark-1` | `master` | `preset-dgx-1-128gb` | `-DGGML_CUDA=ON -DGGML_RPC=ON` | `llama-dgx-1` |
 | `rtx` | 100.111.34.101 | `rtx` | `master` | `preset-rtx-32gb` | `-DGGML_CUDA=ON` | `llama-rtx` |
 | `strix-0` | 100.112.93.68 | `strix-0` | `master` | `preset-strix-128gb` | `-DGGML_VULKAN=ON -DGGML_RPC=ON` | `llama-strix` |
 | `strix-1` | 100.77.67.107 | `strix-1` | `master` | *(rpc peer)* | `-DGGML_VULKAN=ON -DGGML_RPC=ON` | *(rpc peer)* |
@@ -163,9 +163,10 @@ the logs.
   not get caught.
 - **The preset is a relative path resolved against the llama dir.** Do not pass an
   absolute path or a different preset to "make it work".
-- **`dgx-1` and `strix-1` run only `ggml-rpc-server` and `ggmcp`** — no llama-server,
+- **`strix-1` runs only `ggml-rpc-server` and `ggmcp`** — no llama-server,
   no preset, no provider, so `9932` stays closed there and `/v1/models` is not a
-  failure.
+  failure. `dgx-1` also remains an RPC peer, but starts `llama-server` with
+  `preset-dgx-1-128gb`.
 - **A machine missing from `MACHINE_HOSTS` starts nothing** unless `BIND_HOST` is
   given. Check the map before blaming the build.
 - **Do not pull a dirty clone or kill services you did not start.** Stop and ask.
