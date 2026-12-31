@@ -8,7 +8,7 @@
                 {
                     "id": "agent-qwen4",
                     "input": ["text", "image"],
-                    "contextWindow": 262144,
+                    "contextWindow": 524288,
                     "maxTokens": 32768
                 },
                 {
@@ -33,7 +33,7 @@
                 {
                     "id": "agent-qwen4",
                     "input": ["text", "image"],
-                    "contextWindow": 262144,
+                    "contextWindow": 524288,
                     "maxTokens": 32768
                 },
                 {
@@ -52,7 +52,7 @@
                 {
                     "id": "agent-qwen4",
                     "input": ["text", "image"],
-                    "contextWindow": 262144,
+                    "contextWindow": 524288,
                     "maxTokens": 32768
                 },
                 {
@@ -138,15 +138,21 @@
             "models": [
                 {
                     "id": "agent-qwen4",
-                    "input": ["text", "image"],
-                    "contextWindow": 131072,
+                    "input": ["text"],
+                    "contextWindow": 262144,
                     "maxTokens": 32768
                 },
                 {
                     "id": "agent-glm",
-                    "input": ["text", "image"],
+                    "input": ["text"],
                     "contextWindow": 131072,
                     "maxTokens": 32768
+                },
+                {
+                    "id": "agent-mistral-nano",
+                    "input": ["text"],
+                    "contextWindow": 524288,
+                    "maxTokens": 65536
                 }
             ]
         },
@@ -164,14 +170,14 @@
                 {
                     "id": "agent-qwen4",
                     "input": ["text", "image"],
-                    "contextWindow": 131072,
+                    "contextWindow": 524288,
                     "maxTokens": 32768
                 },
                 {
-                    "id": "agent-glm",
+                    "id": "agent-mistral-nano",
                     "input": ["text", "image"],
-                    "contextWindow": 131072,
-                    "maxTokens": 32768
+                    "contextWindow": 524288,
+                    "maxTokens": 65536
                 }
             ]
         }
