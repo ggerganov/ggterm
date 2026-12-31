@@ -102,7 +102,7 @@
                   | `llama-m5-2` | Mac Studio, M5 Ultra, 256GB |
                   | `llama-m2` | Mac Studio, M2 Ultra, 192GB |
                   | `llama-dgx-0` | 2x DGX Spark (RDMA, TP=2) |
-                  | `llama-dgx-1` | 2x DGX Spark (RDMA, TP=2) |
+                  | `llama-dgx-1` | DGX Spark |
                   | `llama-rtx` | RTX 5090 32GB, DDR5 128GB |
                   | `llama-strix` | 2x Strix Halo (Ethernet, PP=2) |
                   | `llama-rtx-64gb` | RTX Spark N1X (Blackwell), 64GB |
